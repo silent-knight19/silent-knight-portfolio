@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b18" />
+    <title>Pixel Forge · Sachin Kumar Singh</title>
+    <meta
+      name="description"
+      content="Draw a pixel art collectible, turn it into a CSS box-shadow, and play Knight Run with it. A tiny web experiment by Sachin Kumar Singh."
+    />
+    <link rel="icon" href="/knight.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/inside.css" />
+    <link rel="stylesheet" href="/src/forge.css" />
+    <script type="module" src="/src/forge.ts"></script>
+  </head>
+  <body id="top" data-page="forge">
+    <!-- include header -->
+    <main class="inner forge" id="main">
+      <div class="forge-head">
+        <div>
+          <h1>Pixel Forge<span>.</span></h1>
+          <p>Draw a collectible, copy its CSS or play with it in Knight Run.</p>
+        </div>
+        <div class="presets" role="group" aria-label="Starter sprites">
+          <span>Try a sprite</span>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to draw and preview your sprite.</noscript>
+      <div class="bench">
+        <section aria-label="Sprite editor" class="worktop">
+          <div class="tools" role="group" aria-label="Drawing tools">
+            <button data-tool="pen" title="Pencil" aria-label="Pencil" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1zm9-9 5 5M4 15l5 5" /></svg>
+            </button>
+            <button data-tool="fill" title="Fill" aria-label="Fill" aria-pressed="false">
+              <svg viewBox="0 0 24 24">
+                <path d="M2 12 11 3l8 8-9 9zM5 2l7 7M3 12h15" />
+                <path d="M21 14q-4 5-2 6a2 2 0 0 0 3-1z" fill="currentColor" />
+              </svg>
+            </button>
+            <button data-tool="erase" title="Eraser" aria-label="Eraser" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="m3 15 11-12 7 7-10 11H9zm5-5 7 7m-4 4h10" /></svg>
+            </button>
+            <button
+              id="mirror"
+              aria-pressed="false"
+              aria-label="Mirror left and right"
+              title="Mirror left and right"
+            >
+              <svg viewBox="0 0 24 24"><path d="M12 2v20M8 6l-6 12h6zm8 0 6 12h-6z" /></svg>
+            </button>
+            <button id="undo" title="Undo" aria-label="Undo" disabled>
+              <svg viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 1 1 0 10h-4M9 4l-6 6 6 6" /></svg>
+            </button>
+            <button id="redo" title="Redo" aria-label="Redo" disabled>
+              <svg viewBox="0 0 24 24"><path d="M20 10H10a5 5 0 1 0 0 10h4m1-16 6 6-6 6" /></svg>
+            </button>
+            <button id="clear" title="Clear grid" aria-label="Clear grid">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7" />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="pad"
+            role="grid"
+            aria-label="16 by 16 pixel drawing grid"
+            aria-describedby="keys"
+          ></div>
+          <span class="visually-hidden" id="keys"
+            >Use the arrow keys to move, Space to paint and Delete to erase.</span
+          >
+          <div class="inks" role="group" aria-label="Colors">
+            <label class="rainbow" title="Custom color">
+              <svg viewBox="0 0 24 24"><path d="m5 15 12-12 4 4-12 12-6 2zm6-9 7 7" /></svg>
+              <input id="custom" type="color" aria-label="Custom color" value="#fc81de" />
+            </label>
+          </div>
+        </section>
+        <div class="output">
+          <section class="stage" aria-label="Live sprite preview">
+            <canvas width="464" height="224" aria-hidden="true"></canvas>
+            <div class="preview-tag">Live preview</div>
+            <div class="float"><div class="sprite"></div></div>
+            <span class="empty" hidden>Paint your first pixel</span>
+          </section>
+          <section class="source" aria-label="Generated code">
+            <div class="file">
+              <svg><use href="#code" /></svg>sprite.css
+              <button id="copy-css">
+                <svg viewBox="0 0 24 24">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M16 5V3H3v13h2" /></svg
+                >Copy CSS
+              </button>
+            </div>
+            <pre tabindex="0" aria-label="CSS for the current sprite"><code></code></pre>
+          </section>
+          <div class="exports">
+            <a id="play-sprite" class="primary"
+              ><svg><use href="#gamepad" /></svg>Play in Knight Run</a
+            >
+            <button id="save-png" title="Download transparent PNG">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>Save PNG
+            </button>
+          </div>
+        </div>
+      </div>
+      <details class="build-note">
+        <summary>How does a drawing become CSS?</summary>
+        <p>
+          Every square is a pixel. I give a single element one shadow per painted pixel. The shadow’s
+          horizontal and vertical offsets place it on the grid. The preview uses the same CSS you can
+          copy.
+        </p>
+        <p>
+          Add <code>&lt;div class="sprite"&gt;&lt;/div&gt;</code> to your HTML and paste the CSS into
+          your stylesheet. The PNG is 256 × 256 pixels with a transparent background.
+        </p>
+        <p>
+          Drag to paint. Use the bucket to fill a connected area or the mirror to draw both sides at
+          once. With the grid focused, use the arrow keys to move, Space to paint and Delete to erase.
+        </p>
+      </details>
+    </main>
+    <!-- include footer -->
+  </body>
+</html>

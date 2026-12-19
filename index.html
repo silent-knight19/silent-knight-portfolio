@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d21" />
+    <title>Sachin Kumar Singh — Software Engineer</title>
+    <meta
+      name="description"
+      content="Software engineer in Dhanbad, India. Explore Switchyard, Roundset, and Sachin Kumar Singh’s work on distributed systems and developer tools."
+    />
+    <meta property="og:title" content="Sachin Kumar Singh — Software Engineer" />
+    <meta
+      property="og:description"
+      content="AI infrastructure, distributed systems and developer tools. Selected work from SilentKnight."
+    />
+    <meta property="og:image" content="/art/aurora.webp" />
+    <link rel="icon" type="image/svg+xml" href="/knight.svg" />
+    <link rel="preload" as="image" href="/art/aurora.webp" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/home.css" />
+    <script type="module" src="/src/home.ts"></script>
+  </head>
+  <body id="top" data-page="home" data-world="aurora">
+    <!-- include header -->
+    <main id="main">
+      <section id="home" aria-label="Introduction">
+        <div class="scene" aria-hidden="true">
+          <img src="/art/aurora.webp" alt="" fetchpriority="high" />
+          <canvas class="sky"></canvas>
+        </div>
+        <div class="wrap intro">
+          <div class="available">Available for work</div>
+          <h1>Sachin Singh<span>.</span></h1>
+          <p class="role">Software Engineer<span aria-hidden="true">_</span></p>
+          <p class="summary">
+            I build AI infrastructure, distributed systems, and developer tools with Go, Rust, and
+            TypeScript.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#projects"
+              >View projects <svg><use href="#arrow" /></svg
+            ></a>
+            <span class="separator"></span>
+            <a href="https://github.com/silent-knight19" aria-label="GitHub" class="social"
+              ><svg><use href="#github" /></svg
+            ></a>
+            <a href="https://www.linkedin.com/in/sachinsinghdev/" aria-label="LinkedIn" class="social"
+              ><svg><use href="#linkedin" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="wide scene-controls">
+          <div class="location">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 0 1 16 0z" />
+              <circle cx="12" cy="10" r="2.65" />
+            </svg>
+            Dhanbad, India <span></span> <time id="clock">IST</time>
+          </div>
+          <a class="scroll" href="#projects" aria-label="Scroll to projects"
+            ><svg viewBox="0 0 22 20">
+              <path
+                stroke="none"
+                fill="currentColor"
+                d="M2 1h4v3h3v2h4V4h3V1h4v4h-3v2h-3v3H8V7H5V5H2zm0 9h4v3h3v2h4v-2h3v-3h4v4h-3v2h-3v3H8v-3H5v-2H2z"
+              /></svg
+          ></a>
+          <div class="landscape-tools">
+            <div class="seasons" role="group" aria-label="Change landscape">
+              <button aria-pressed="false" data-scene="sunset" aria-label="Sunset" title="Sunset">
+                <svg><use href="#sunset" /></svg><span>Sunset</span>
+              </button>
+              <button aria-pressed="true" data-scene="aurora" aria-label="Aurora" title="Aurora">
+                <svg><use href="#aurora" /></svg><span>Aurora</span>
+              </button>
+              <button aria-pressed="false" data-scene="snow" aria-label="Snowfall" title="Snowfall">
+                <svg><use href="#snow" /></svg><span>Snowfall</span>
+              </button>
+            </div>
+            <!-- include sound -->
+          </div>
+        </div>
+        <button class="trail-launch" aria-controls="hero-trail" aria-expanded="false">
+          <svg aria-hidden="true"><use href="#gamepad" /></svg>
+          <span>Explore the valley</span>
+          <svg aria-hidden="true"><use href="#right" /></svg>
+        </button>
+        <div id="hero-trail" class="hero-trail" role="region" aria-label="Moonlit Trail" hidden>
+          <canvas tabindex="0" aria-label="Control the knight" aria-describedby="trail-help"></canvas>
+          <div class="trail-hud">
+            <div class="trail-place">
+              <p>Moonlit Trail</p>
+              <h2>Old Camp</h2>
+            </div>
+            <div class="trail-objective">
+              <div><span>Light the beacons</span><span class="trail-score">0 / 3</span></div>
+              <div class="trail-map" aria-hidden="true">
+                <i></i>
+                <b></b><b></b><b></b>
+              </div>
+            </div>
+            <button class="trail-exit">
+              <svg aria-hidden="true"><use href="#close" /></svg><span>Exit trail</span>
+            </button>
+          </div>
+          <div class="trail-finish" hidden>
+            <svg aria-hidden="true"><use href="#star" /></svg>
+            <p>All beacons lit</p>
+            <div>
+              <button class="trail-replay">Ride again</button>
+              <a href="#projects">View projects <svg aria-hidden="true"><use href="#right" /></svg></a>
+            </div>
+          </div>
+          <div class="trail-bottom">
+            <p id="trail-help">Move with A and D or the arrow keys. Press Space twice to double jump. Reach all three beacons.</p>
+            <div class="trail-keys" aria-hidden="true">
+              <span><kbd>←</kbd> <kbd>→</kbd> Move</span>
+              <span><kbd>Space</kbd> Double jump</span>
+              <span><kbd>Esc</kbd> Exit</span>
+            </div>
+            <div class="trail-touch" role="group" aria-label="Touch controls">
+              <div>
+                <button data-move="-1" aria-label="Move left"><svg aria-hidden="true"><use href="#right" /></svg></button>
+                <button data-move="1" aria-label="Move right"><svg aria-hidden="true"><use href="#right" /></svg></button>
+              </div>
+              <button data-jump aria-label="Jump"><svg aria-hidden="true"><use href="#arrow" /></svg> Jump</button>
+            </div>
+          </div>
+          <div class="trail-announcement" role="status"></div>
+        </div>
+      </section>
+      <section class="wrap" id="projects">
+        <div class="projects-heading">
+          <h2>
+            <svg><use href="#star" /></svg>Selected projects
+          </h2>
+          <a class="map-link" href="/projects/"
+            ><svg><use href="#map" /></svg>Project map <svg><use href="#right" /></svg
+          ></a>
+        </div>
+        <div class="featured">
+          <article data-story="switchyard">
+            <div class="cover">
+              <img
+                src="/art/switchyard.webp"
+                loading="lazy"
+                alt="Railway signals and branching tracks at dusk"
+                width="1672"
+                height="941"
+              />
+            </div>
+            <h3>
+              <a data-project="switchyard" href="/projects/switchyard/">
+                Switchyard <svg><use href="#diagonal" /></svg>
+              </a>
+            </h3>
+            <p>
+              A multi-tenant AI gateway that routes model requests, enforces spending limits, and tracks
+              the cost of retries.
+            </p>
+            <ul>
+              <li>TypeScript</li>
+              <li>Fastify</li>
+              <li>PostgreSQL</li>
+              <li>Redis</li>
+            </ul>
+          </article>
+          <article data-story="roundset">
+            <div class="cover">
+              <img
+                src="/art/roundset.webp"
+                loading="lazy"
+                alt="A microphone and a waveform on a desk overlooking the valley at night"
+                width="1672"
+                height="941"
+              />
+            </div>
+            <h3>
+              <a data-project="roundset" href="/projects/roundset/">
+                Roundset <svg><use href="#diagonal" /></svg>
+              </a>
+            </h3>
+            <p>
+              An AI interview platform for practicing technical questions, reviewing code, and getting
+              feedback on your answers.
+            </p>
+            <ul>
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Express</li>
+              <li>MongoDB</li>
+            </ul>
+          </article>
+        </div>
+        <div class="more">
+          <h3>More on GitHub</h3>
+          <a href="https://github.com/silent-knight19/Antares"
+            ><b>Antares</b><span>Redis-compatible server with 71 commands</span><small>Go</small
+            ><svg><use href="#diagonal" /></svg
+          ></a>
+          <a href="https://github.com/silent-knight19/Lattice"
+            ><b>Lattice</b><span>Distributed key-value store with Raft consensus</span><small>Go</small
+            ><svg><use href="#diagonal" /></svg
+          ></a>
+          <a href="https://github.com/silent-knight19/Itehaas"
+            ><b>Itehaas</b><span>Version control engine and repository hosting</span><small>Rust</small
+            ><svg><use href="#diagonal" /></svg
+          ></a>
+          <a href="https://github.com/silent-knight19/Ruko-V_1"
+            ><b>Ruko</b><span>Hindi voice assistant for spotting scams</span><small>TypeScript</small
+            ><svg><use href="#diagonal" /></svg
+          ></a>
+        </div>
+        <div class="forge-invite">
+          <div class="forge-scene" aria-hidden="true">
+            <canvas width="464" height="224"></canvas>
+            <div class="prize"></div>
+          </div>
+          <div class="forge-pitch">
+            <h3>Pixel Forge<span>.</span></h3>
+            <p>Pick a collectible, redraw it in CSS and take it into Knight Run.</p>
+            <div class="forge-launch">
+              <div class="choices" role="group" aria-label="Pick a collectible"></div>
+              <a class="text-link" href="/forge/"
+                >Edit sprite <svg><use href="#right" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="about">
+        <div class="fireside">
+          <img
+            class="camp"
+            loading="lazy"
+            width="1254"
+            height="1254"
+            src="/art/campfire.webp"
+            alt="The knight writing code by a campfire"
+          />
+          <div class="embers" aria-hidden="true"></div>
+        </div>
+        <div>
+          <h2>
+            <svg><use href="#star" /></svg>About me
+          </h2>
+          <p>
+            I’m Sachin Kumar Singh, a software engineer in Dhanbad, India. I’m studying Electrical
+            Engineering at Government Engineering College Palamu, class of 2027.
+          </p>
+          <p>
+            I like taking tools apart by rebuilding them. For Itehaas, I wrote a three-way merge in
+            Rust. For Antares, I wanted to know what happens if the server crashes a split second after
+            it tells a client that a write succeeded.
+          </p>
+          <a
+            class="text-link"
+            href="https://github.com/silent-knight19/Antares/blob/master/tests/chaos/crash_test.go"
+            >Read the crash test <svg><use href="#diagonal" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="contact">
+        <img class="village" loading="lazy" src="/art/village.webp" alt="" />
+        <div class="wrap">
+          <div class="available">Open to roles and internships</div>
+          <h2>Get in touch<span>.</span></h2>
+          <div class="email">
+            <a href="mailto:sachinsinghtomar7749@gmail.com">sachinsinghtomar7749@gmail.com</a>
+            <button id="copy" aria-label="Copy email address">
+              <svg viewBox="0 0 24 24">
+                <rect x="8" y="8" width="13" height="13" rx="2" />
+                <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- include footer -->
+  </body>
+</html>

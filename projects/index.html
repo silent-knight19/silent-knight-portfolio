@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b18" />
+    <title>Project map · Sachin Kumar Singh</title>
+    <meta
+      name="description"
+      content="Explore eight projects by Sachin Kumar Singh, from a Redis-compatible server to a voice assistant, on an interactive pixel-art map."
+    />
+    <meta property="og:image" content="/art/atlas.webp" />
+    <link rel="icon" href="/knight.svg" />
+    <link rel="preload" as="image" href="/art/atlas.webp" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/inside.css" />
+    <link rel="stylesheet" href="/src/atlas.css" />
+    <script type="module" src="/src/atlas.ts"></script>
+  </head>
+  <body id="top" data-page="projects">
+    <!-- include header -->
+    <main id="main" class="inner atlas">
+      <div class="page-title">
+        <h1>Project map<span>.</span></h1>
+        <div class="view-switch" role="group" aria-label="Project view">
+          <button aria-pressed="true" aria-controls="explore">
+            <svg><use href="#map" /></svg>Map
+          </button>
+          <button aria-pressed="false" aria-controls="list">
+            <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5" /></svg
+            >List
+          </button>
+        </div>
+      </div>
+      <section id="explore" aria-label="Interactive project map">
+        <div class="island" role="group" aria-label="Choose a project">
+          <img
+            src="/art/atlas.webp"
+            width="1448"
+            height="1086"
+            alt="An island with eight landmarks, each representing a software project."
+            fetchpriority="high"
+          />
+          <div class="beacon" aria-hidden="true"></div>
+          <div class="pins"></div>
+        </div>
+        <div class="travel">
+          <div class="travel-nav">
+            <span class="position"></span>
+            <button aria-label="Previous project">
+              <svg><use href="#right" /></svg>
+            </button>
+            <button aria-label="Next project">
+              <svg><use href="#right" /></svg>
+            </button>
+          </div>
+          <div class="destination" aria-live="polite" aria-atomic="true">
+            <div class="place">
+              <svg><use href="#star" /></svg><span></span>
+            </div>
+            <h2></h2>
+            <p></p>
+            <div class="tech"></div>
+          </div>
+          <div class="travel-actions">
+            <a class="primary"
+              >View case study <svg><use href="#right" /></svg
+            ></a>
+            <a class="inline-link repo"
+              ><svg><use href="#github" /></svg>GitHub <svg><use href="#diagonal" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section id="list" aria-label="Projects by name">
+        <!-- project list -->
+      </section>
+    </main>
+    <!-- include footer -->
+  </body>
+</html>

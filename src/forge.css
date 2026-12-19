@@ -1,0 +1,576 @@
+body[data-page='forge'] {
+  --peach: #8de8ea;
+  --line: #c1cbff30;
+  background: radial-gradient(ellipse at 48% 24%, #191b3c 0, transparent 68%), var(--night);
+}
+.inner.forge {
+  width: min(1020px, 90vw);
+  padding-top: clamp(110px, 14vh, 145px);
+}
+.forge-head,
+.presets,
+.tools,
+.inks,
+.file,
+.exports,
+.preview-tag {
+  display: flex;
+  align-items: center;
+}
+.forge-head {
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+.forge h1 {
+  font-size: clamp(54px, 5.1vw, 73px);
+}
+.forge-head p {
+  margin-top: 10px;
+  color: #d1d6ea;
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+.presets {
+  gap: 10px;
+}
+.presets span {
+  font: 13px var(--mono);
+  color: var(--pale);
+  margin-right: 5px;
+}
+.presets button {
+  width: 52px;
+  height: 52px;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #171c36;
+}
+.presets canvas {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  transition: transform 0.2s;
+}
+.presets button:hover canvas {
+  transform: translateY(-3px);
+}
+.presets button:hover,
+.presets button[aria-pressed='true'] {
+  border-color: var(--peach);
+  background: #82eeff12;
+}
+.bench {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  gap: clamp(20px, 2.1vw, 32px);
+}
+.worktop,
+.stage,
+.source {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #12172d;
+}
+.worktop {
+  min-width: 0;
+  padding: 14px clamp(14px, 1.4vw, 20px) 18px;
+}
+.tools {
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.tools button {
+  width: 40px;
+  aspect-ratio: 1;
+  justify-content: center;
+  color: #dde0fa;
+  border-radius: 8px;
+}
+.tools svg {
+  width: 20px;
+  height: 20px;
+}
+.tools button:not(:disabled):hover,
+.file button:hover,
+#save-png:hover {
+  background: #ffffff10;
+  color: white;
+}
+.tools button[aria-pressed='true'],
+.tools button[aria-pressed='true']:hover {
+  color: var(--peach);
+  background: #8de8ea1a;
+  box-shadow: inset 0 0 0 1px #8de8ea63;
+}
+#undo {
+  margin-left: auto;
+}
+#clear:not(:disabled):hover {
+  color: #ff8893;
+}
+.forge button:disabled,
+.exports a[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+}
+.pad {
+  display: grid;
+  grid-template-rows: repeat(16, 1fr);
+  aspect-ratio: 1;
+  position: relative;
+  outline: 1px solid #60648377;
+  border-radius: 6px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+  background: repeating-conic-gradient(#303753 0 25%, #282f49 0 50%) 0 0 / 12.5% 12.5%;
+}
+.pad [role='row'] {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+}
+.pad [role='gridcell'] {
+  background: var(--pixel);
+  position: relative;
+  box-shadow: inset -1px -1px #080c1f26;
+}
+.pad [role='gridcell'].marked,
+.pad [role='gridcell']:focus-visible,
+.pad [role='gridcell']:hover {
+  outline: 2px solid white;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px #080b18;
+}
+.pad.mirroring::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 2px dashed #9ffffec9;
+  pointer-events: none;
+}
+.inks {
+  margin-top: 18px;
+  justify-content: space-between;
+  gap: 5px;
+}
+.inks button,
+.rainbow {
+  position: relative;
+  flex: 1;
+  max-width: 30px;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #ffffff30;
+  background: var(--ink);
+}
+.inks button:hover {
+  transform: translateY(-2px);
+}
+.inks [aria-pressed='true'],
+.rainbow.active,
+.rainbow:focus-within {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.rainbow {
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#ff8597, #ffc75c, #64e1a8, #41b8ff, #af85ff, #ff8597);
+}
+.rainbow svg {
+  color: #091125;
+  stroke-width: 2.5;
+  width: 65%;
+  height: 65%;
+}
+.rainbow input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.output {
+  display: grid;
+  grid-template-rows: 1.15fr 1fr 50px;
+  min-width: 0;
+  gap: 18px;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  object-fit: cover;
+}
+.preview-tag {
+  position: absolute;
+  inset: 15px auto auto 16px;
+  gap: 9px;
+  border: 1px solid #ffffff25;
+  background: #0a0b24d4;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font: 12px var(--mono);
+}
+.preview-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #6effc6;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #64ffbd;
+}
+.float {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 4px 1px #13143369) drop-shadow(0 0 15px #ffe2a680);
+  animation: levitate 2.8s ease-in-out infinite alternate;
+}
+@keyframes levitate {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+.empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background: #080c24de;
+  color: white;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.source {
+  contain: size;
+  display: flex;
+  flex-direction: column;
+  background: #0b0f20;
+  overflow: hidden;
+  min-height: 0;
+}
+.file {
+  height: 48px;
+  flex-shrink: 0;
+  background: #13182f;
+  gap: 10px;
+  padding-left: 18px;
+  border-bottom: 1px solid var(--line);
+  font: 13px var(--mono);
+}
+.file > svg {
+  color: var(--peach);
+  width: 18px;
+  height: 18px;
+}
+.file button {
+  margin-left: auto;
+  margin-right: 6px;
+  height: 36px;
+  gap: 7px;
+  border-radius: 6px;
+  padding-inline: 10px;
+  font:
+    500 13px Geist,
+    sans-serif;
+}
+.source pre {
+  margin: 0;
+  flex: 1;
+  height: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 10px 15px;
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: #454967 transparent;
+}
+.source pre:focus-visible {
+  outline: 2px solid var(--peach);
+  outline-offset: -3px;
+}
+.source code {
+  font: 13px/1.65 var(--mono);
+  color: #dbe0ef;
+}
+.source code span {
+  display: block;
+  counter-increment: line;
+}
+.source code span:before {
+  content: counter(line);
+  display: inline-block;
+  color: #8891ac;
+  text-align: right;
+  width: 3ch;
+  margin: 0 15px 0 0;
+  user-select: none;
+}
+.source b,
+.source i,
+.source em {
+  font: inherit;
+  color: #e4a0ff;
+}
+.source i {
+  color: #8de8ea;
+}
+.source em {
+  color: #ffd39c;
+}
+.exports {
+  gap: 14px;
+}
+.exports > * {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  gap: 10px;
+  font-size: 15px;
+  justify-content: center;
+  padding: 0;
+  white-space: nowrap;
+}
+.exports .primary {
+  flex: 1.35;
+}
+.exports .primary:hover {
+  background: #bafaff;
+}
+.exports .primary svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.7;
+}
+#save-png {
+  border: 1px solid #c1cbff55;
+  border-radius: 9px;
+  font-weight: 550;
+}
+.forge .build-note {
+  margin-top: 32px;
+}
+.build-note code {
+  font: 14px var(--mono);
+  color: var(--peach);
+}
+@media (min-width: 801px) and (max-width: 1010px) {
+  .presets span {
+    display: none;
+  }
+  .exports > * {
+    font-size: 14px;
+  }
+  .tools button {
+    width: 36px;
+  }
+  .bench {
+    grid-template-columns: 48% 1fr;
+  }
+  .output {
+    gap: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .inner.forge {
+    width: min(92vw, 510px);
+    padding-top: 91px;
+  }
+  .forge-head {
+    display: block;
+    margin-bottom: 14px;
+  }
+  .forge h1 {
+    font-size: clamp(41px, 10vw, 56px);
+  }
+  .forge-head p {
+    margin-top: 6px;
+    text-wrap: pretty;
+    line-height: 1.45;
+  }
+  .presets {
+    margin-top: 15px;
+    gap: 8px;
+  }
+  .presets span {
+    margin-right: auto;
+    font-size: 12px;
+  }
+  .presets button {
+    width: 44px;
+    height: 44px;
+  }
+  .presets canvas {
+    width: 30px;
+    height: 30px;
+  }
+  .bench {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .worktop {
+    padding: 8px 12px 14px;
+  }
+  .tools {
+    margin-bottom: 8px;
+    gap: 2px;
+  }
+  .tools button {
+    width: 38px;
+  }
+  .inks {
+    margin-top: 14px;
+    gap: 7px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .inks button,
+  .rainbow {
+    width: 100%;
+    max-width: 44px;
+    aspect-ratio: 1.25;
+  }
+  .inks button:nth-child(7) {
+    grid-column: 1;
+  }
+  .rainbow {
+    grid-column: 7;
+    grid-row: 1/3;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+  .rainbow svg {
+    max-height: 28px;
+  }
+  .output {
+    gap: 14px;
+    grid-template-rows: auto 48px 242px;
+  }
+  .stage {
+    aspect-ratio: 2/1;
+  }
+  .preview-tag {
+    font-size: 10px;
+    inset: 8px auto auto 8px;
+  }
+  .exports {
+    grid-row: 2;
+    gap: 10px;
+  }
+  .exports > * {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .file {
+    height: 44px;
+  }
+  .source code {
+    font-size: 12px;
+  }
+  .source pre {
+    padding: 10px;
+  }
+  .source code span:before {
+    margin: 0 8px 0 0;
+  }
+}
+@media (max-width: 365px) {
+  .exports > * {
+    font-size: 12px;
+  }
+  .tools button {
+    width: 34px;
+  }
+  .presets {
+    gap: 5px;
+  }
+  .presets span {
+    font-size: 11px;
+  }
+  .presets button {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (scripting: none) {
+  .bench,
+  .presets {
+    display: none;
+  }
+}
+
+@media (min-width: 801px) and (max-height: 830px) {
+  .inner.forge {
+    width: min(90vw, clamp(880px, 120svh, 1020px));
+    padding-top: clamp(96px, 13.5svh, 112px);
+  }
+  .forge-head {
+    margin-bottom: 20px;
+  }
+  .forge-head p {
+    font-size: 15px;
+    margin-top: 7px;
+  }
+  .forge h1 {
+    font-size: clamp(50px, 7.6svh, 62px);
+  }
+  .presets {
+    gap: 8px;
+  }
+  .presets span {
+    font-size: 12px;
+  }
+  .worktop {
+    padding: 10px 16px 14px;
+  }
+  .tools {
+    margin-bottom: 10px;
+  }
+  .inks {
+    margin-top: 14px;
+  }
+}
+.source code span[data-cell]:hover,
+.source code span.marked {
+  background: #8de8ea1c;
+  box-shadow: inset 2px 0 var(--peach);
+}
+.source code span[data-cell]::after {
+  content: '';
+  background: var(--ink);
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  margin-left: 12px;
+  box-shadow: 0 0 0 1px #ffffff38;
+  border-radius: 2px;
+}

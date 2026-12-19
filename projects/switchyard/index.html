@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b18" />
+    <title>Switchyard · Sachin Kumar Singh</title>
+    <meta
+      name="description"
+      content="A single prompt can trigger several calls to an AI provider. I built Switchyard to track each attempt so a team can account for retries, timeouts and interrupted responses."
+    />
+    <meta property="og:image" content="/art/switchyard.webp" />
+    <link rel="icon" href="/knight.svg" />
+    <link rel="preload" as="image" href="/art/switchyard.webp" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/inside.css" />
+    <link rel="stylesheet" href="/src/story.css" />
+    <script type="module" src="/src/story.ts"></script>
+  </head>
+  <body id="top" data-page="projects" data-story="switchyard">
+    <!-- include header -->
+    <main id="main">
+      <section class="story-hero">
+        <div class="cover"><img fetchpriority="high" src="/art/switchyard.webp" alt="" /></div>
+        <div class="wrap">
+          <a class="inline-link" href="/projects/#switchyard"
+            ><svg><use href="#map" /></svg> Project map</a
+          >
+          <h1>Switchyard<span>.</span></h1>
+          <div class="subtitle">Multi-tenant AI gateway</div>
+          <p>
+            A single prompt can trigger several calls to an AI provider. I built Switchyard to track
+            each attempt so a team can account for retries, timeouts and interrupted responses.
+          </p>
+          <div class="story-actions">
+            <a class="primary" href="#simulation"
+              >Try simulation <svg><use href="#arrow" /></svg
+            ></a>
+            <a class="inline-link" href="https://github.com/silent-knight19/Switchyard"
+              ><svg><use href="#github" /></svg> GitHub <svg><use href="#diagonal" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <div class="inner study">
+        <div class="stack">
+          <span>TypeScript · Fastify · PostgreSQL · Redis</span><span>In development</span>
+        </div>
+        <section id="simulation">
+          <h2>What does a timeout cost?</h2>
+          <p>
+            Send a sample request, then try a timeout. Watch what happens to the reserved funds when the
+            provider never reports its usage.
+          </p>
+          <div id="instrument"></div>
+          <noscript>Enable JavaScript to run the local simulation.</noscript>
+        </section>
+        <!-- project switchyard -->
+        <a class="next-story" href="/projects/roundset/">
+          <img loading="lazy" src="/art/roundset.webp" alt="" />
+          <span
+            >Next case study<b
+              >Roundset <svg><use href="#right" /></svg></b
+          ></span>
+        </a>
+      </div>
+    </main>
+    <!-- include footer -->
+  </body>
+</html>

@@ -1,0 +1,109 @@
+body {
+  background:
+    radial-gradient(ellipse at 50% 0, #121833, transparent 65%) no-repeat,
+    var(--night);
+  min-height: 100svh;
+  --accent: var(--peach);
+}
+.inner {
+  width: min(1100px, 88vw);
+  margin-inline: auto;
+  padding-block: clamp(120px, 15svh, 172px) 72px;
+  min-height: calc(100svh - 115px);
+}
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.inner h1 {
+  margin: 0 0 0 -0.04em;
+  font-size: clamp(55px, 5.6vw, 86px);
+}
+.inline-link {
+  font-size: 15px;
+  color: var(--pale);
+  font-weight: 500;
+}
+.inline-link:hover {
+  color: var(--accent);
+}
+.inline-link svg {
+  width: 17px;
+}
+.build-note {
+  border-block: 1px solid var(--rule);
+  margin-top: 46px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: 540;
+  padding: 22px 0;
+  letter-spacing: -0.02em;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '+';
+  font: 24px/1 var(--mono);
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+summary:hover {
+  color: var(--accent);
+}
+[open] > summary::after {
+  transform: rotate(45deg);
+}
+details p {
+  color: var(--pale);
+  max-width: 68ch;
+  margin: 0 0 20px;
+  line-height: 1.7;
+}
+details[open] > :not(summary) {
+  animation: expand 0.28s var(--ease);
+}
+@keyframes expand {
+  from {
+    transform: translateY(-7px);
+  }
+}
+footer.wide {
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 760px) {
+  .inner {
+    padding-block: 98px 45px;
+  }
+  .page-title {
+    margin-bottom: 24px;
+  }
+  .inner h1 {
+    font-size: clamp(40px, 10vw, 60px);
+  }
+  .inline-link {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .build-note {
+    margin-top: 24px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .game.inner {
+    padding-top: 90px;
+  }
+  body[data-page='arcade']:has(.kr-stage[data-state='running']) header {
+    transform: translateY(-100%);
+  }
+}
